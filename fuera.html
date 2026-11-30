@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>No está en tu lista</title><link rel="stylesheet" href="style.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; }
+  .caja { max-width: 460px; padding: 30px; }
+  .ico { font-size: 56px; }
+  h1 { font-size: 21px; margin: 10px 0; word-break: break-all; }
+  .btns { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+</style></head>
+<body>
+  <div class="caja">
+    <div class="ico">✋</div>
+    <h1><span id="d"></span> no está en tu lista</h1>
+    <p class="muted">Tenés la lista blanca prendida, así que solo se abren los sitios que permitiste.</p>
+    <div class="btns">
+      <button id="volver">← Volver</button>
+      <button id="permitir">Permitir y entrar</button>
+      <button id="confiar" class="primary">Confiar y entrar</button>
+    </div>
+    <p class="muted small" style="margin-top:16px">"Confiar" deja que el sitio cargue todo lo que necesita (imágenes, videos, etc.).</p>
+  </div>
+  <script src="fuera.js"></script>
+</body>
+</html>

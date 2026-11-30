@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 380px; }
+  .dom { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .dom:last-child { border: none; }
+  .dom .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dom button { padding: 3px 8px; font-size: 12px; }
+  #bloq, #lista { max-height: 260px; overflow: auto; }
+  .estado { font-weight: 600; }
+</style></head>
+<body>
+  <header><h1>✅ Lista Blanca</h1><span class="estado small" id="estado"></span>
+    <label class="switch" style="margin-left:auto"><input type="checkbox" id="activo"><span></span></label></header>
+  <nav class="tabs" id="tabs"><button data-v="pagina" class="on">Esta página</button><button data-v="lista">Mi lista</button></nav>
+  <main>
+    <div id="vPagina">
+      <div class="card" id="intro" hidden>
+        <b>¿Cómo funciona?</b>
+        <p class="small muted" style="margin:6px 0">Cuando la prendés, se bloquea <b>todo</b> menos los sitios de tu lista. Sirve para no ver publicidad, que no te rastreen, o para que solo puedas entrar a lo que necesitás.</p>
+        <button id="basicos">Agregar unos básicos (Google, YouTube, WhatsApp…)</button>
+      </div>
+      <div class="card row"><div><b id="host">—</b><div class="muted small" id="hostEstado"></div></div><button id="confiar" class="primary">Confiar en este sitio</button></div>
+      <div class="muted small" style="margin-bottom:6px">Bloqueados en esta página (si algo no carga, permitilo acá):</div>
+      <div class="card" id="bloq"></div>
+    </div>
+    <div id="vLista" hidden>
+      <div class="row" style="margin-bottom:8px"><input type="text" id="nuevo" placeholder="ej: wikipedia.org"><button id="agregar" class="primary">Permitir</button></div>
+      <div class="card" id="lista"></div>
+      <div class="muted small">⭐ = confiable: puede cargar cualquier cosa que necesite.</div>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
